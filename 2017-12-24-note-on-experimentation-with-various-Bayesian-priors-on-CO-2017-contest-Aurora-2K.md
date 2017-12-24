@@ -110,16 +110,20 @@ no prior expectation that errors could happen, and didn't see any in the initial
 These experiments can provide context and guidance for the determination and understanding
 of the Bayesian hyperparameters ``pseudocount_match`` and ``pseudocount_base``, and for the selection of their default values (50 and 0.5, respectively).
 
-Because the Bayesian audit may bring into play one's expectations about scanner error rates, one can achieve efficiencies that may not be so easily achievable with non-Bayesian (``frequentist``) audit methods.  (Note that to make a "fair" comparison with the frequentist audit, one should multiply the workloads estimated here by 
+Because the Bayesian audit may bring into play one's expectations about scanner error rates, one can achieve efficiencies that may not be so easily achievable with non-Bayesian (``frequentist``) audit methods.  
+
+(Note that to make a fair comparison with the frequentist audit, one should multiply the workloads estimated here by 
 
         93245/39976 = 2.3325
 
-as about 2.33 randomly selected ballots need to be sampled to find one that has the Aurora-2K contest on it.  So the
+as about 2.33 randomly selected ballots need to be sampled from the set of all 93245 ballots cast in Arapahoe 
+to find one ballot that has the Aurora-2K contest on it.  So the
 default parameters (``pseudocount_match=50, pseudocount_base=0.5``) would require looking at about 
 
         2.3325*80 = 187 ballots 
 
-in this context, rather than the 80 that would be required if you could sample just from the set of cast ballots having the Aurora-2K contest on it.
+in this context, rather than the 80 that would be required if you could sample just from the set of cast ballots having the Aurora-2K contest on it.  Nonetheless, the Bayesian audit compares very favorably with the frequentist risk-limiting
+audit actually used in Arapahoe in November 2017.)
 
 
 
