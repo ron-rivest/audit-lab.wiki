@@ -27,11 +27,11 @@ An audit of a proposition will examine randomly selected paper ballots, and coun
 
 |             |  Reported Yes | Reported No|
 | :---        | :---: | :---: |
-| **Actual Yes**    |    43     |    0    |
-| **Actual No**     |      1    |   51    |
+| **Actual Yes**    |    13     |    0    |
+| **Actual No**     |      1    |   21    |
 
-In this example, the audit has examined 43+1+51 = 95 ballots.  Of those,
-43 were correctly scanned "Yes" votes, 51 were correctly scanned "No" votes, and
+In this example, the audit has examined 13+1+21 = 35 ballots.  Of those,
+13 were correctly scanned "Yes" votes, 21 were correctly scanned "No" votes, and
 1 ballot was scanned as a "Yes" but was actually a "No".
 
 With a Bayesian audit, these counts are initialized with "pseudocounts" that
@@ -51,6 +51,23 @@ At the moment, the default audit-lab settings for these parameters are:
         pseudocount_match = 50.0
 
         pseudocount_base = 0.5
+
+Thus, the tally matrix is initialized as
+
+|             |  Reported Yes | Reported No|
+| :---        | :---: | :---: |
+| **Actual Yes**    |    50     |    0.5    |
+| **Actual No**     |      0.5    |   50    |
+
+before any ballots are examined.  If we then tally the 35 ballots in the above example, 
+the tally matrix becomes:
+
+|             |  Reported Yes | Reported No|
+| :---        | :---: | :---: |
+| **Actual Yes**    |    63     |    0.5    |
+| **Actual No**     |      1.5    |   71    |
+
+from which the Bayesian risk computations can be performed.  
 
 The tally matrix (including both the prior pseudocounts and the tallies from hand-interpreted
 randomly selected ballots) determines how much "risk" is measured by the audit.  (See the paper
