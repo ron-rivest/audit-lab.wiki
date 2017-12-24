@@ -6,7 +6,7 @@ This note reports the results of a few small experiments for determining the sen
 
 The contest data used for this experiment is from the CO November 2017 general election.  Specifically, the "Aurora-2K" (yes/no) proposition that was on the Arapahoe county ballot.  
 
-There were 93,245 ballots cast in Arapahoe, of which 39,976 ballots were having the Aurora-2K contest on it.  Of those, 20440 voted "Yes" and 19536 voted "No" on the Aurora-2K proposition.
+There were 93,245 ballots cast in Arapahoe, of which 39,976 ballots had the Aurora-2K contest on it.  Of those, 20440 voted "Yes" and 19536 voted "No" on the Aurora-2K proposition.
 
 The margin in favor of Yes was thus 904 votes.  This gives a relative margin of 904/39976 = 0.0226 or 2.26%.  This was the smallest contest margin in Arapahoe for this election, and was thus the contest that determined the initial sample size for the (frequentist risk-limiting) audit of 516 votes.  
 
@@ -16,6 +16,7 @@ done in Arapahoe, was computed as
         904 / 93245 = 0.0096948898
 
 or 0.97%, as there were 93,245 ballots cast, but as noted only 39,976 of them contained the targeted contest. 
+This was the smallest contest diluted margin in Arapahoe for this election, and was thus the contest that determined the initial sample size for the (frequentist risk-limiting) audit of 516 votes.  
 
 Our goal is to use this contest data to estimate the workload for a Bayesian audit, using various assumptions regarding the Bayesian prior.
 
