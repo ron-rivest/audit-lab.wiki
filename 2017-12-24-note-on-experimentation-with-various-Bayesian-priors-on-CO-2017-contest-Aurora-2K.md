@@ -24,11 +24,10 @@ Our goal is to use this contest data to estimate the workload for a Bayesian aud
 An audit of a proposition will examine randomly selected paper ballots, and count how many ballots were seen of every Yes/No vote (the **actual vote**) , given the scanner's reported Yes/No vote for that ballot (the **reported vote**).  The audit can viewed as keeping a 2x2 matrix of tallies:
 
 
-    |               |  Reported Yes | Reported No|
-    | ------        | --------- | ------- |
-    | Actual Yes    |    43     |    0    |
-    | Actual No     |      1    |   51    |
-    | ------ | --------- | ------- |
+|             |  Reported Yes | Reported No|
+| :---        | :---: | :---: |
+| **Actual Yes**    |    43     |    0    |
+| **Actual No**     |      1    |   51    |
 
 In this example, the audit has examined 43+1+51 = 95 ballots.  Of those,
 43 were correctly scanned "Yes" votes, 51 were correctly scanned "No" votes, and
