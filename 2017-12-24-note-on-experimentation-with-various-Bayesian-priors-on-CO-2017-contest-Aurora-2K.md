@@ -17,7 +17,7 @@ done in Arapahoe, was computed as
 
 or 0.97%, as there were 93,245 ballots cast, but as noted only 39,976 of them contained the targeted contest. 
 
-Our goal is to use this contest data to estimate the workload for a Bayesian audit, using different assumptions regarding the Bayesian prior.
+Our goal is to use this contest data to estimate the workload for a Bayesian audit, using various assumptions regarding the Bayesian prior.
 
 ### Bayesian Priors
 
@@ -68,15 +68,15 @@ We ran 15 experiments, with varying values of ``pseudocount_match`` and ``pseudo
 
 The first set of experiments fixed ``pseudocount_base`` at 0.5, and varied ``pseudocount_match``:
 
-    pseudocount_match | pseudocount_base | workload
-    ------------------|------------------|-----------
-          50          |       0.5        |    80
-          20          |       0.5        |   120
-          10          |       0.5        |   160
-           5          |       0.5        |   160
-           2          |       0.5        |   160
-           1          |       0.5        |   160
-           0.5        |       0.5        |   160
+| pseudocount_match | pseudocount_base | workload |
+| :---: | :---: | :---: |
+|      50          |       0.5        |    80 |
+|      20          |       0.5        |   120 |
+|      10          |       0.5        |   160 |
+|       5          |       0.5        |   160 |
+|       2          |       0.5        |   160 |
+|        1         |       0.5        |   160 |
+|        0.5       |       0.5        |   160 |
 
 These results are what would would expect: the workload increases as the
 prior expectation of correct scanning (the ``pseudocount_match`` parameter)
