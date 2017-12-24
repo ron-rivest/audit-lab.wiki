@@ -87,16 +87,16 @@ represent an expectation for a scanning error rate of about 1%, a reasonable val
 
 Our second set of experiments made ``pseudocount_math = pseudocount_base``:
 
-    pseudocount_match | pseudocount_base | workload
-    ------------------|------------------|-----------
-          50          |      50          |   1520
-          20          |      20          |    880
-          10          |      10          |    680
-           5          |       5          |    520
-           2          |       2          |    320
-           1          |       1          |    240
-           0.5        |       0.5        |    160
-           0          |       0          |     40
+| pseudocount_match | pseudocount_base | workload |
+| :---: | :---: | :---: |
+|          50          |      50          |   1520 |
+|           20          |      20          |    880| 
+|           10          |      10          |    680 |
+|            5          |       5          |    520 |
+|            2          |       2          |    320 |
+|            1          |       1          |    240 |
+|            0.5        |       0.5        |    160 |
+|            0          |       0          |     40 |
 
 These results are also in line with what would expect: as the parameters decrease,
 there is less influence of the prior on the audit, and so the actual auditing data
