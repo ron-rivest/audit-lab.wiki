@@ -26,10 +26,10 @@ An audit of a proposition will examine randomly selected paper ballots, and coun
 
     |        |         |  Reported vote      |
     |        |         |  Yes      |   No    |
-    |--------|---------|-----------|---------|
+    | ------ | ------- | --------- | ------- |
     | Actual |  Yes    |    43     |    0    |
     | vote   |  No     |      1    |   51    |
-    |--------|---------|-----------|---------|
+    | ------ | ------- | --------- | ------- |
 
 In this example, the audit has examined 43+1+51 = 95 ballots.  Of those,
 43 were correctly scanned "Yes" votes, 51 were correctly scanned "No" votes, and
