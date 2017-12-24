@@ -104,6 +104,13 @@ no prior expectation that errors could happen, and didn't see any in the initial
 
 ### Conclusions
 
+These experiments can provide context and guidance for the determination and understanding
+of the Bayesian hyperparameters ``pseudocount_match`` and ``pseudocount_base``, and for the selection of their default values (50 and 0.5, respectively).
+
+Because the Bayesian audit may bring into play one's expectations about scanner error rates, one can achieve efficiencies that may not be so easily achievable with non-Bayesian (``frequentist``) audit methods.  
+
+
+
 
 
 
