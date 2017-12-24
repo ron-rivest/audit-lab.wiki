@@ -46,7 +46,7 @@ At the moment, the default audit-lab settings for these parameters are:
 
         pseudocount_match = 50.0
 
-        pseudocount_base = 0.05
+        pseudocount_base = 0.5
 
 The tally matrix (including both the prior pseudocounts and the tallies from hand-interpreted
 randomly selected ballots) determines how much "risk" is measured by the audit.  (See the paper
