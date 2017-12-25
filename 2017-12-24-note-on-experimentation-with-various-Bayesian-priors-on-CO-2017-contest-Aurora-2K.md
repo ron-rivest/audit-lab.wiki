@@ -130,7 +130,9 @@ of the Bayesian hyperparameters ``pseudocount_match`` and ``pseudocount_base``, 
 
 Because the Bayesian audit may bring into play one's expectations about scanner error rates, one can achieve efficiencies that may not be so easily achievable with non-Bayesian (``frequentist``) audit methods.  
 
-(Note that to make a fair comparison with the frequentist audit, one should multiply the workloads estimated here by 
+### Additional note (comparison with frequentist audit):
+
+To make a fair comparison with the frequentist audit, one should multiply the workloads estimated here by 
 
         93245/39976 = 2.3325
 
@@ -141,7 +143,29 @@ default parameters (``pseudocount_match=50, pseudocount_base=0.5``) would requir
         2.3325*80 = 187 ballots 
 
 in this context, rather than the 80 that would be required if you could sample just from the set of cast ballots having the Aurora-2K contest on it.  Nonetheless, the Bayesian audit compares very favorably with the frequentist risk-limiting
-audit actually used in Arapahoe in November 2017.)
+audit actually used in Arapahoe in November 2017.
+
+### Additional note: running the tests.
+
+Each test was run in a simple manner, by:
+1. Editing ``multi.py`` to give the desired values to ``pseudocount_match`` and ``pseudocount_base``.
+2. On the terminal, running:
+
+        python syn.py --syn_type 2 7-Aurora-2K
+
+   to create the election setup and data in elections/7-Aurora-2K.  (The "7-" prefix is just to
+   distinguish it from other experimental setups.)
+3. On the terminal, running
+
+        python multi.py --audit 7-Aurora-2K
+
+    to actually run the experiment with the set-up hyperparameters.  The
+    experiment is only run once.
+
+    (The code could be improved to run it multiple times, and with command-line
+    or easier ways of changing the hyperparameters...)
+
+
 
 
 
