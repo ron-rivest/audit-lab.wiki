@@ -80,9 +80,11 @@ We make the following observations:
 compared to the new audit data.  In this case, it will take about 102 ballots examined to have as much weight as the prior has been given by the pseudocounts.
 4. The ratio between pseudocount_match and pseudocount_base reflects one's expectation about how likely scanner errors are.  In this example, the ratio is about 100, showing an expectation that about 1% of the scanner reported votes will be erroneous.  
 
-### Experiemental Results
+### Experimental Results
 
-We ran 15 experiments, with varying values of ``pseudocount_match`` and ``pseudocount_base``.  For each such pair of values, we performed a Bayesian audit on simulated election data, and measured how many ballots (in the simulation) needed to be examined before the audit terminated.  The simulated data contained 20440 Yes votes and 19536 No votes (as in the Aurora-2K contest in the CO Nov 2017 general election).  This was for a single-jurisdiction (e.g. Arapahoe county).  The initial sample size was 40 ballots, and the sample size was increased by 40 ballots if escalation was required.
+We ran 22 experiments, with varying values of ``pseudocount_match`` and ``pseudocount_base``.  For each such pair of values, we performed a Bayesian audit on simulated election data, and measured how many ballots (in the simulation) needed to be examined before the audit terminated.  The simulated data contained 20440 Yes votes and 19536 No votes (as in the Aurora-2K contest in the CO Nov 2017 general election).  This was for a single-jurisdiction (e.g. Arapahoe county).  The initial sample size was 40 ballots, and the sample size was increased by 40 ballots if escalation was required.
+
+**First Set of Experiments: Varying pseudocount_match**
 
 The first set of experiments fixed ``pseudocount_base`` at 0.5, and varied ``pseudocount_match``:
 
@@ -103,6 +105,8 @@ The default values (50 for ``pseudocount_match`` and 0.5 for ``pseudocount_base`
 gives the most efficient audit of the various parameterizations considered, and
 represent an expectation for a scanning error rate of about 1%, a reasonable value.
 
+**Second set of experiments: varied but equal values for pseudocount_match and pseudocount_base**
+
 Our second set of experiments made ``pseudocount_math = pseudocount_base``:
 
 | pseudocount_match | pseudocount_base | workload |
@@ -122,6 +126,28 @@ has more influence.  That is, the size of this parameters controls the balance b
 prior expectations and the audit data seen.  When the priors are zero, as shown in the
 last line of the table, the audit stops after the initial sample (40 ballots), as it has
 no prior expectation that errors could happen, and didn't see any in the initial sample.
+
+**Third set of experiments: keeping constant ratio of pseudocount_match to pseudocount_base**
+
+In our third set of experiments, we tried seven different values for ``pseudocount_match``, but
+kept ``pseudocount_base`` to be one percent of that value.  
+
+| pseudocount_match | pseudocount_base | workload |
+| :---: | :---: | :---: |
+| 500 | 5 | 40 |
+| 200 | 2 | 40 |
+| 100 | 1 | 40 |
+|  50 | 0.5 | 80 | 
+|  20 | 0.2 | 80 |
+|  10 | 0.1 | 40 |
+|   5 | 0.05 | 40 |
+
+The results don't show any trend; the workload seems fairly constant independent
+of the hyperparameter values in this table.  Once the appropriate ratio of these
+hyperparameters is established, the workload may be somewhat independent of scale.
+
+
+
 
 ### Conclusions
 
