@@ -14,12 +14,14 @@ This is actually something that can determined by simulation:
 since a tie is the worst case for a two-candidate election.
 
 The simulations used the following parameters:
+
      initial_sample_size = 200
      escalation_factor = 2.0   (i.e. 2x sample size for each stage done)
      number of inner (computation) trials to estimate Bayes risk = 10000
      number of outer (election) trials to estimate frequentist risk of Bayes audit = 10000
 
 The results:
+
          risk_bayes          risk_frequentist       (ratio frequentist / bayes)
             0.10                        0.4168                       4.168
             0.05                        0.2531                       5.062
