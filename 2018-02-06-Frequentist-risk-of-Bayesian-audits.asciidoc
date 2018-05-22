@@ -8,8 +8,8 @@ How bad can the frequentist risk be?
 
 This is actually something that can determined by simulation:
 
-     ``risk_frequentist <= Prob(Bayes audit fails to escalate to examine all ballots |
-                                            ``election is a tie)
+     risk_frequentist <= Prob(Bayes audit fails to escalate to examine all ballots |
+                              election is a tie)
 
 since a tie is the worst case for a two-candidate election.
 
